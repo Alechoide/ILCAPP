@@ -7,7 +7,7 @@ class NeonService {
   static const int port = 5432;
   static const String databaseName = 'neondb';
   static const String username = 'neondb_owner';
-  static const String password = 'npg_FRNu0Xkxn3YM';
+  static const String dbPassword = String.fromEnvironment('DB_PASSWORD');
 
   NeonService._internal();
   static final NeonService instance = NeonService._internal();
@@ -20,7 +20,7 @@ class NeonService {
         port: port,
         database: databaseName,
         username: username,
-        password: password,
+        password: dbPassword,
       ),
       settings: const ConnectionSettings(
         sslMode: SslMode.require,
@@ -42,7 +42,7 @@ class NeonService {
         port: port,
         database: databaseName,
         username: username,
-        password: password,
+        password: dbPassword,
       ),
       settings: const ConnectionSettings(
         sslMode: SslMode.require, // Requerido por Neon.tech
